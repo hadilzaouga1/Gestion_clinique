@@ -1,0 +1,48 @@
+<?php require __DIR__ . '/../includes/header.php'; ?>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3>Consultations</h3>
+</div>
+
+<form class="mb-3">
+  <div class="input-group">
+    <input name="q" value="<?= htmlspecialchars($search) ?>" class="form-control" placeholder="Rechercher patient ou médecin...">
+    <button class="btn btn-outline-secondary">Rechercher</button>
+  </div>
+</form>
+
+<?php if(empty($consultations)): ?>
+  <div class="alert alert-info">
+    Aucune consultation trouvée.
+  </div>
+<?php else: ?>
+  <div class="table-responsive">
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>Patient</th>
+          <th>Médecin</th>
+          <th>Date consultation</th>
+          <th>Notes</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <?php foreach($consultations as $c): ?>
+          <tr>
+            <td><?= htmlspecialchars($c['patient_prenom'] . ' ' . $c['patient_nom']) ?></td>
+            <td>Dr. <?= htmlspecialchars($c['medecin_nom']) ?></td>
+            <td><?= date('d/m/Y H:i', strtotime($c['created_at'])) ?></td>
+            <td><?= htmlspecialchars(substr($c['notes'] ?? '', 0, 50)) ?>...</td>
+            <td>
+              <a class="btn btn-sm btn-info" href="/mon_projet/gestion_clinique1/consultations/view_consultation.php?id=<?= $c['id'] ?>">Voir</a>
+              <a class="btn btn-sm btn-danger" href="/mon_projet/gestion_clinique1/consultations/delete_consultation.php?id=<?= $c['id'] ?>" onclick="return confirm('Supprimer cette consultation?')">Supprimer</a>
+            </td>
+          </tr>
+        <?php endforeach; ?>
+      </tbody>
+    </table>
+  </div>
+<?php endif; ?>
+
+<?php require __DIR__ . '/../includes/footer.php'; ?>

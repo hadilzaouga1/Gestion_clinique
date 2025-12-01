@@ -1,0 +1,251 @@
+<?php 
+require 'includes/header.php';
+
+// Vérification des rôles
+$isPatient = is_patient();
+$isMedecin = is_medecin();
+$isAdmin = is_admin();
+$isLoggedIn = is_logged_in();
+?>
+
+<div class="card" style="margin-bottom: 30px; text-align: center; padding: 25px;">
+  <div style="margin-top: 20px;">
+    <?php if(!$isLoggedIn): ?>
+      <a href="auth/login.php" class="btn btn-primary btn-lg" style="margin-right: 12px;">
+        <i class="bi bi-box-arrow-in-right"></i> Se connecter
+      </a>
+      <a href="auth/register.php" class="btn btn-outline-primary btn-lg">
+        <i class="bi bi-person-plus"></i> S'inscrire
+      </a>
+    <?php else: ?>
+      <div class="alert alert-success">
+        <i class="bi bi-check-circle"></i> Bienvenue, <strong><?= htmlspecialchars(get_user_name()) ?></strong> !
+        <span class="badge bg-secondary"><?= get_user_role() ?></span>
+      </div>
+      
+      <?php if($isMedecin || $isAdmin): ?>
+        <a href="patients/list_patients.php" class="btn btn-success">
+          <i class="bi bi-people"></i> Gérer les patients
+        </a>
+        <a href="rendezvous/list_rendezvous.php" class="btn btn-info">
+          <i class="bi bi-calendar-check"></i> Voir les rendez-vous
+        </a>
+      <?php elseif($isPatient): ?>
+        <a href="patients/mon_dossier.php" class="btn btn-primary">
+          <i class="bi bi-file-person"></i> Mon dossier
+        </a>
+        <a href="rendezvous/mes_rendezvous.php" class="btn btn-success">
+          <i class="bi bi-calendar-check"></i> Mes rendez-vous
+        </a>
+      <?php endif; ?>
+    <?php endif; ?>
+  </div>
+</div>
+
+<!-- SECTION CONSULTATIONS - CACHÉE POUR LES PATIENTS -->
+<?php if(!$isPatient && $isLoggedIn): ?>
+<div class="row">
+  <div class="col-md-6">
+    <div class="card" style="margin-bottom: 30px;">
+      <div class="card-header bg-primary text-white">
+        <h4 class="mb-0"><i class="bi bi-file-medical"></i> Historique des Consultations</h4>
+      </div>
+      <div class="card-body text-center">
+        <p>Accédez à l'historique complet des consultations médicales.</p>
+        <a href="/mon_projet/gestion_clinique1/consultations/list_consultations.php" class="btn btn-primary">
+          <i class="bi bi-clock-history"></i> Voir l'historique
+        </a>
+      </div>
+    </div>
+  </div>
+  
+  <div class="col-md-6">
+    <div class="card" style="margin-bottom: 30px;">
+      <div class="card-header bg-success text-white">
+        <h4 class="mb-0"><i class="bi bi-plus-circle"></i> Créer une Consultation</h4>
+      </div>
+      <div class="card-body text-center">
+        <p>Enregistrer une nouvelle consultation médicale.</p>
+        <a href="/mon_projet/gestion_clinique1/consultations/add_consultation.php" class="btn btn-success">
+          <i class="bi bi-file-earmark-plus"></i> Nouvelle consultation
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+<?php endif; ?>
+
+<!-- STATISTIQUES RAPIDES POUR TOUS LES UTILISATEURS CONNECTÉS -->
+<?php if($isLoggedIn): ?>
+<div class="card" style="margin-bottom: 30px;">
+  <div class="card-header bg-info text-white">
+    <h4 class="mb-0"><i class="bi bi-speedometer2"></i> Aperçu Rapide</h4>
+  </div>
+  <div class="card-body">
+    <div class="row text-center">
+      <?php if($isMedecin || $isAdmin): ?>
+        <div class="col-md-3">
+          <div class="stat-card">
+            <i class="bi bi-people-fill" style="font-size: 2rem;"></i>
+            <h4><?= $pdo->query('SELECT COUNT(*) FROM patients')->fetchColumn() ?></h4>
+            <p>Patients</p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="stat-card">
+            <i class="bi bi-person-badge-fill" style="font-size: 2rem;"></i>
+            <h4><?= $pdo->query('SELECT COUNT(*) FROM medecins')->fetchColumn() ?></h4>
+            <p>Médecins</p>
+          </div>
+        </div>
+      <?php endif; ?>
+      
+      <div class="col-md-3">
+        <div class="stat-card">
+          <i class="bi bi-calendar-check-fill" style="font-size: 2rem;"></i>
+          <h4><?= $pdo->query("SELECT COUNT(*) FROM rendezvous WHERE DATE(date) = CURDATE()")->fetchColumn() ?></h4>
+          <p>RDV Aujourd'hui</p>
+        </div>
+      </div>
+      
+      <div class="col-md-3">
+        <div class="stat-card">
+          <i class="bi bi-file-medical-fill" style="font-size: 2rem;"></i>
+          <h4><?= $pdo->query("SELECT COUNT(*) FROM consultations WHERE MONTH(date) = MONTH(CURDATE())")->fetchColumn() ?></h4>
+          <p>Consultations ce mois</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<?php endif; ?>
+
+<!-- DOMAINES D'EXPERTISE -->
+<div class="card" style="margin-bottom: 30px;">
+  <div class="card-header bg-gradient text-white" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+    <h3 class="mb-0"><i class="bi bi-hospital"></i> Nos Domaines d'Expertise</h3>
+  </div>
+  <div class="card-body">
+    <div class="grid-specialties">
+      <div class="specialty-column">
+        <div class="card" style="min-height: auto; border-left: 4px solid #007bff;">
+          <div class="card-body">
+            <h5 style="color: #007bff;"><i class="bi bi-heart-pulse"></i> Cardiologie</h5>
+            <p class="mb-0">Diagnostic et traitement des maladies du cœur et des vaisseaux sanguins.</p>
+          </div>
+        </div>
+        <div class="card" style="min-height: auto; border-left: 4px solid #28a745;">
+          <div class="card-body">
+            <h5 style="color: #28a745;"><i class="bi bi-bandaid"></i> Pédiatrie</h5>
+            <p class="mb-0">Soins complets pour les enfants et adolescents de 0 à 18 ans.</p>
+          </div>
+        </div>
+        <div class="card" style="min-height: auto; border-left: 4px solid #ffc107;">
+          <div class="card-body">
+            <h5 style="color: #ffc107;"><i class="bi bi-droplet"></i> Dermatologie</h5>
+            <p class="mb-0">Traitement des affections de la peau, des cheveux et des ongles.</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="specialty-column">
+        <div class="card" style="min-height: auto; border-left: 4px solid #dc3545;">
+          <div class="card-body">
+            <h5 style="color: #dc3545;"><i class="bi bi-bone"></i> Orthopédie</h5>
+            <p class="mb-0">Soins musculo-squelettiques, traumatologie et chirurgie orthopédique.</p>
+          </div>
+        </div>
+        <div class="card" style="min-height: auto; border-left: 4px solid #6f42c1;">
+          <div class="card-body">
+            <h5 style="color: #6f42c1;"><i class="bi bi-eye"></i> Ophtalmologie</h5>
+            <p class="mb-0">Diagnostic et traitement des troubles de la vision et des yeux.</p>
+          </div>
+        </div>
+        <div class="card" style="min-height: auto; border-left: 4px solid #fd7e14;">
+          <div class="card-body">
+            <h5 style="color: #fd7e14;"><i class="bi bi-brain"></i> Neurologie</h5>
+            <p class="mb-0">Prise en charge des maladies du système nerveux.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION AVIS DES PATIENTS -->
+<div class="row">
+  <div class="col-md-6">
+    <div class="card" style="margin-bottom: 30px; height: 100%;">
+      <div class="card-header bg-warning text-dark">
+        <h4 class="mb-0"><i class="bi bi-chat-left-quote"></i> Avis Récents des Patients</h4>
+      </div>
+      <div class="card-body">
+        <?php
+        $avis_recents = $pdo->query('SELECT a.*, p.prenom, p.nom 
+                                   FROM avis a 
+                                   LEFT JOIN patients p ON a.patient_id = p.id 
+                                   ORDER BY a.created_at DESC LIMIT 3')->fetchAll();
+        ?>
+        
+        <?php if(empty($avis_recents)): ?>
+          <div class="text-center text-muted py-3">
+            <i class="bi bi-chat-left" style="font-size: 3rem;"></i>
+            <p class="mt-2">Aucun avis pour le moment.<br>Soyez le premier à partager votre expérience !</p>
+          </div>
+        <?php else: ?>
+          <?php foreach($avis_recents as $avis): ?>
+            <div class="card mb-3" style="border-left: 4px solid #ffc107;">
+              <div class="card-body">
+                <p class="card-text" style="font-style: italic; color: #555;">"<?= htmlspecialchars($avis['note']) ?>"</p>
+                <footer class="blockquote-footer mt-2">
+                  <strong><?= htmlspecialchars($avis['prenom'] . ' ' . $avis['nom']) ?></strong>
+                  <cite class="text-muted"> - le <?= date('d/m/Y', strtotime($avis['created_at'])) ?></cite>
+                </footer>
+              </div>
+            </div>
+          <?php endforeach; ?>
+        <?php endif; ?>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="card" style="margin-bottom: 30px; height: 100%;">
+      <div class="card-header bg-success text-white">
+        <h4 class="mb-0"><i class="bi bi-star"></i> Donner votre Avis</h4>
+      </div>
+      <div class="card-body">
+        <p class="text-muted">Votre opinion compte ! Partagez votre expérience avec notre clinique.</p>
+        
+        <form action="avis/add_avis.php" method="post">
+          <div class="mb-3">
+            <label for="patient_id" class="form-label">Votre ID Patient *</label>
+            <input type="number" class="form-control" id="patient_id" name="patient_id" required
+                   placeholder="Ex: 1, 2, 3...">
+            <small class="text-muted">Votre identifiant patient (visible dans votre dossier)</small>
+          </div>
+          
+          <div class="mb-3">
+            <label for="avis_note" class="form-label">Votre Avis *</label>
+            <textarea class="form-control" id="avis_note" name="note" rows="4" required
+                      placeholder="Partagez votre expérience avec notre clinique..."></textarea>
+          </div>
+          
+          <button type="submit" class="btn btn-success w-100">
+            <i class="bi bi-send"></i> Publier mon avis
+          </button>
+        </form>
+        
+        <?php if($isLoggedIn && $isPatient): ?>
+          <div class="alert alert-info mt-3">
+            <i class="bi bi-info-circle"></i>
+            <strong>Astuce :</strong> Votre ID patient est <strong><?= get_patient_id() ?></strong>
+          </div>
+        <?php endif; ?>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<?php require 'includes/footer.php'; ?>

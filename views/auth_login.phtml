@@ -1,0 +1,30 @@
+<?php require __DIR__ . '/../includes/header.php'; ?>
+
+<div class="row justify-content-center">
+  <div class="col-md-4">
+    <div class="card">
+      <div class="card-header">
+        <h4 class="card-title mb-0">Connexion</h4>
+      </div>
+      <div class="card-body">
+        <?php if(!empty($err)): ?>
+          <div class="alert alert-danger"><?= $err ?></div>
+        <?php endif; ?>
+        
+        <form method="post">
+          <div class="mb-3">
+            <label class="form-label">Nom d'utilisateur</label>
+            <input class="form-control" name="username" required value="<?= isset($username)?htmlspecialchars($username):'' ?>">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Mot de passe</label>
+            <input type="password" class="form-control" name="password" required>
+          </div>
+          <button class="btn btn-primary w-100">Se connecter</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<?php require __DIR__ . '/../includes/footer.php'; ?>

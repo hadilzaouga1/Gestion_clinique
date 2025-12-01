@@ -1,0 +1,40 @@
+<?php require __DIR__ . '/../includes/header.php'; ?>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3>Médecins</h3>
+  <a class="btn btn-primary" href="/mon_projet/gestion_clinique1/medecins/add_medecin.php">Ajouter médecin</a>
+</div>
+
+<?php if(empty($medecins)): ?>
+  <div class="alert alert-info">
+    Aucun médecin trouvé. <a href="/mon_projet/gestion_clinique1/medecins/add_medecin.php" class="alert-link">Ajouter le premier médecin</a>
+  </div>
+<?php else: ?>
+  <div class="table-responsive">
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nom</th>
+          <th>Spécialité</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <?php foreach($medecins as $m): ?>
+          <tr>
+            <td><?= $m['id'] ?></td>
+            <td>Dr. <?= htmlspecialchars($m['nom']) ?></td>
+            <td><?= htmlspecialchars($m['specialite']) ?></td>
+            <td>
+              <a class="btn btn-sm btn-secondary" href="/mon_projet/gestion_clinique1/medecins/edit_medecin.php?id=<?= $m['id'] ?>">Modifier</a>
+              <a class="btn btn-sm btn-danger" href="/mon_projet/gestion_clinique1/medecins/delete_medecin.php?id=<?= $m['id'] ?>" onclick="return confirm('Supprimer ce médecin?')">Supprimer</a>
+            </td>
+          </tr>
+        <?php endforeach; ?>
+      </tbody>
+    </table>
+  </div>
+<?php endif; ?>
+
+<?php require __DIR__ . '/../includes/footer.php'; ?>

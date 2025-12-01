@@ -1,0 +1,21 @@
+<?php require __DIR__ . '/../includes/header.php'; ?>
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3>Patients</h3>
+        <a class="btn btn-primary" href="add_patient.php">Ajouter patient</a>
+    </div>
+
+    <form class="mb-3" method="GET" action="">
+        <div class="input-group">
+            <input name="q" value="<?= htmlspecialchars($search ?? '') ?>" class="form-control" placeholder="Recherche...">
+            <button class="btn btn-outline-secondary">Rechercher</button>
+        </div>
+    </form>
+
+    <div id="patients-table-wrapper">
+        <?php include __DIR__ . '/patients_list_wrapper.phtml'; ?>
+    </div>
+</div>
+
+<?php require __DIR__ . '/../includes/footer.php'; ?>

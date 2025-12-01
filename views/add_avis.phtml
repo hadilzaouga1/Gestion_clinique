@@ -1,0 +1,36 @@
+<?php require __DIR__ . '/../includes/header.php'; ?>
+
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <h3>Laisser un avis</h3>
+    
+    <?php if($error): ?>
+      <div class="alert alert-danger"><?= $error ?></div>
+    <?php endif; ?>
+    
+    <?php if($success): ?>
+      <div class="alert alert-success"><?= $success ?></div>
+      <a href="/mon_projet/gestion_clinique1/index.php" class="btn btn-primary">Retour à l'accueil</a>
+    <?php else: ?>
+      <form method="post">
+        <div class="mb-3">
+          <label class="form-label">Votre ID Patient (pour vérification)</label>
+          <input type="number" class="form-control" name="patient_id" required 
+                 style="background:var(--glass); border:1px solid rgba(255,255,255,0.05); color:white;">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Votre Avis</label>
+          <textarea class="form-control" name="note" rows="4" required 
+                    placeholder="Partagez votre expérience avec notre clinique..."
+                    style="background:var(--glass); border:1px solid rgba(255,255,255,0.05); color:white;"></textarea>
+        </div>
+        <button type="submit" class="btn" style="background-color:var(--accent); color:var(--bg); font-weight:700;">
+          Soumettre l'Avis
+        </button>
+        <a href="/mon_projet/gestion_clinique1/index.php" class="btn btn-secondary">Annuler</a>
+      </form>
+    <?php endif; ?>
+  </div>
+</div>
+
+<?php require __DIR__ . '/../includes/footer.php'; ?>

@@ -1,0 +1,33 @@
+<?php require __DIR__ . '/../includes/header.php'; ?>
+
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <h3>Avis des Patients</h3>
+
+    <div class="row">
+      <?php if(empty($avis)): ?>
+        <div class="col-12">
+          <div class="alert alert-info">Aucun avis pour le moment.</div>
+        </div>
+      <?php else: ?>
+        <?php foreach($avis as $a): ?>
+          <div class="col-md-6 mb-3">
+            <div class="card">
+              <div class="card-body">
+                <p class="card-text">"<?= htmlspecialchars($a['note']) ?>"</p>
+                <footer class="blockquote-footer mt-2">
+                  Patient <?= htmlspecialchars($a['prenom'] . ' ' . $a['nom']) ?> 
+                  <cite title="Source Title">le <?= date('d/m/Y', strtotime($a['created_at'])) ?></cite>
+                </footer>
+              </div>
+            </div>
+          </div>
+        <?php endforeach; ?>
+      <?php endif; ?>
+    </div>
+
+    <a href="/mon_projet/gestion_clinique1/index.php" class="btn btn-secondary">Retour à l'accueil</a>
+  </div>
+</div>
+
+<?php require __DIR__ . '/../includes/footer.php'; ?>
